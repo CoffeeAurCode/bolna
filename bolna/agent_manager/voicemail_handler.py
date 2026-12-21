@@ -90,7 +90,7 @@ class VoicemailHandler:
 
         try:
             self.check_count += 1
-            self.check_task = asyncio.create_task(self._background_check(transcriber_message, meta_info, is_final))
+            asyncio.create_task(self._background_check(transcriber_message, meta_info, is_final))
         except Exception as e:
             logger.error(f"Error starting voicemail check background task: {e}")
 
