@@ -7,6 +7,7 @@ still gets through.
 
 import asyncio
 import os
+import time
 from collections.abc import Callable
 
 from bolna.helpers.logger_config import configure_logger
@@ -62,7 +63,7 @@ class DtmfAccumulator:
 
     async def _expire(self) -> None:
         try:
-            await asyncio.sleep(DTMF_INTERDIGIT_TIMEOUT_S)
+            time.sleep(DTMF_INTERDIGIT_TIMEOUT_S)
         except asyncio.CancelledError:
             return
         self._timer = None
