@@ -304,24 +304,26 @@ class OPENAISynthesizer(BaseSynthesizer):
 
         reading = asyncio.ensure_future(read())
         self._wake = asyncio.get_running_loop().create_future()
-        cancelled = False
+
+        async def stop_read():
+            # The stream is closed next, so the read must have stopped running, however often this task is cancelled.
+            self._wake = None
+            if not reading.done():
+                reading.cancel()
+            while not reading.done():
+                try:
+                    await asyncio.wait({reading})
+                except asyncio.CancelledError:
+                    pass
+            if not reading.cancelled():
+                reading.exception()
+
         try:
             await asyncio.wait({reading, self._wake}, return_when=asyncio.FIRST_COMPLETED)
         except asyncio.CancelledError:
-            cancelled = True
-        self._wake = None
-        if not reading.done():
-            reading.cancel()
-        # The stream is closed next, so the read must have stopped running, however often this task is cancelled.
-        while not reading.done():
-            try:
-                await asyncio.wait({reading})
-            except asyncio.CancelledError:
-                cancelled = True
-        if cancelled:
-            if not reading.cancelled():
-                reading.exception()
-            raise asyncio.CancelledError
+            await stop_read()
+            raise
+        await stop_read()
         if reading.cancelled():
             return _WOKEN
         return reading.result()
