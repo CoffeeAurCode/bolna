@@ -313,11 +313,21 @@ class OPENAISynthesizer(BaseSynthesizer):
         if not reading.done():
             reading.cancel()
         # The stream is closed next, so the read must have stopped running, however often this task is cancelled.
-        while not reading.done():
+        async def settle():
+            if reading.done():
+                return
             try:
                 await asyncio.wait({reading})
             except asyncio.CancelledError:
-                cancelled = True
+                await settle()
+                raise
+
+        try:
+            await settle()
+        except asyncio.CancelledError:
+            if not reading.cancelled():
+                reading.exception()
+            raise
         if cancelled:
             if not reading.cancelled():
                 reading.exception()
