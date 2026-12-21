@@ -1,10 +1,11 @@
 import logging
 from contextvars import ContextVar
+from types import MappingProxyType
 
 
 VALID_LOGGING_LEVELS = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
 
-log_context_data = ContextVar("log_context_data", default={})
+log_context_data = ContextVar("log_context_data", default=MappingProxyType({}))
 
 original_factory = logging.getLogRecordFactory()
 
@@ -39,7 +40,7 @@ def set_log_context(key: str, value: str):
     Set a key-value pair in the context.
     """
     ctx = log_context_data.get()
-    ctx = ctx.copy()
+    ctx = dict(ctx)
     ctx[key] = value
     log_context_data.set(ctx)
 
