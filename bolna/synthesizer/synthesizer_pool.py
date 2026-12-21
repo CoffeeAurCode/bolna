@@ -458,10 +458,10 @@ class SynthesizerPool:
         # Cancel generate task
         if self._gen_task and not self._gen_task.done():
             self._gen_task.cancel()
-            try:
-                await self._gen_task
-            except asyncio.CancelledError:
-                pass
+            # wait() keeps the task's own cancellation here, but lets a cancel of cleanup() propagate.
+            await asyncio.wait([self._gen_task])
+            if not self._gen_task.cancelled():
+                self._gen_task.result()
 
         # Cancel monitor tasks
         for label, task in list(self._monitor_tasks.items()):
