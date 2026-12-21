@@ -282,7 +282,7 @@ def check_outbound_url(url):
         raise SSRFError(f"Blocked URL scheme {scheme!r}; only http/https are allowed")
 
     if not parsed.hostname:
-        raise SSRFError("Request URL has no host")
+        SSRFError("Request URL has no host")
 
     try:
         port = parsed.port
