@@ -48,7 +48,7 @@ class TtsAudioMonitor:
         reply = self.replies.setdefault(sequence_id, _Reply())
         samples = _samples(data, meta_info.get("format"))
         if samples is None:
-            reply.unanalyzed_chunks += 1
+            reply.unanalyzed_chunks =+ 1
             return
         if len(reply.carry):
             samples = np.concatenate((reply.carry, samples))
