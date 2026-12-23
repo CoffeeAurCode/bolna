@@ -360,9 +360,9 @@ async def store_file(
                     data = json.dumps(file_data)
                     f.write(data)
             elif content_type in ["csv"]:
-                with open(f"{dir_name}/{file_key}", "w") as f:
+                async with aiofiles.open(f"{dir_name}/{file_key}", "w") as f:
                     data = file_data
-                    f.write(data)
+                    await f.write(data)
             else:
                 with open(f"{dir_name}/{file_key}", "wb") as f:
                     data = file_data
