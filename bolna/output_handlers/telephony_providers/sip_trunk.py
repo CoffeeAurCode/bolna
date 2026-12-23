@@ -172,10 +172,7 @@ class SipTrunkOutputHandler(TelephonyOutputHandler):
 
     async def _settle_and_finish(self, generation: int, delay: float):
         """Wait for estimated playback to complete, then clear playback state."""
-        try:
-            await asyncio.sleep(delay)
-        except asyncio.CancelledError:
-            return
+        await asyncio.sleep(delay)
         if self._closed or generation != self._flush_generation:
             return
         self._settle_task = None
