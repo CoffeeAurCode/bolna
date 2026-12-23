@@ -356,9 +356,9 @@ async def store_file(
         try:
             logger.info(f"Writing to {dir_name}/{file_key} ")
             if content_type == "json":
-                with open(f"{dir_name}/{file_key}", "w") as f:
+                async with aiofiles.open(f"{dir_name}/{file_key}", "w") as f:
                     data = json.dumps(file_data)
-                    f.write(data)
+                    await f.write(data)
             elif content_type in ["csv"]:
                 with open(f"{dir_name}/{file_key}", "w") as f:
                     data = file_data
