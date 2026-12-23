@@ -10193,6 +10193,7 @@ class TaskManager(BaseManager):
                         except asyncio.CancelledError as e:
                             logger.error(f"Synth task got cancelled {e}")
                             traceback.print_exc()
+                            raise
 
                     self.output_task = asyncio.create_task(self.__process_output_loop())
                     if streams_pipeline(self.turn_based_conversation, self.enforce_streaming):
