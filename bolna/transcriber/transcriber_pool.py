@@ -291,6 +291,7 @@ class TranscriberPool:
                                 logger.warning(f"TranscriberPool: LID feed error: {e}")
         except asyncio.CancelledError:
             logger.info("TranscriberPool: audio router cancelled")
+            raise
 
     def start_forwarder(self, label, transcriber):
         leg_queue = getattr(transcriber, "transcriber_output_queue", None)
