@@ -3738,7 +3738,7 @@ class TaskManager(BaseManager):
 
             except asyncio.CancelledError:
                 logger.info("Event listener cancelled")
-                break
+                raise
             except Exception as e:
                 logger.error(f"Error in event listener: {e}")
                 traceback.print_exc()
