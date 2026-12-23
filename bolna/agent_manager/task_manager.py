@@ -8656,7 +8656,7 @@ class TaskManager(BaseManager):
                     logger.info("Synthesizer task was cancelled.")
                     # await self.handle_cancellation("Synthesizer task was cancelled.")
                     self._turn_audio_flushed.set()
-                    break
+                    raise
                 except Exception as e:
                     self._turn_audio_flushed.set()
                     await self._end_call_on_component_error(
@@ -8672,6 +8672,7 @@ class TaskManager(BaseManager):
         except asyncio.CancelledError:
             logger.info("Synthesizer task cancelled outside loop.")
             # await self.handle_cancellation("Synthesizer task was cancelled outside loop.")
+            raise
         except Exception as e:
             model = self._component_model("synthesizer")
             await self._end_call_on_component_error(
