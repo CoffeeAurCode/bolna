@@ -329,6 +329,7 @@ class TranscriberPool:
                 logger.info(f"TranscriberPool: dropped standby '{label}' output ({kind}), active='{self.active_label}'")
         except asyncio.CancelledError:
             logger.info(f"TranscriberPool: output forwarder for '{label}' cancelled")
+            raise
 
     async def _standby_keepalive(self):
         """Periodically send silence frames to standby transcribers.
