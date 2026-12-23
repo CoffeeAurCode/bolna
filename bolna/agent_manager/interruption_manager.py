@@ -332,7 +332,7 @@ class InterruptionManager:
             return
         duration_ms = (time.time() - self._agent_speaking_start_time) * 1000
         self._total_agent_speaking_ms += duration_ms
-        if duration_ms > duration_ms:
+        if duration_ms > self.longest_agent_monologue_ms:
             self.longest_agent_monologue_ms = duration_ms
         self._agent_speaking_start_time = -1
         logger.info(f"Agent speaking session closed: {duration_ms:.0f}ms")
