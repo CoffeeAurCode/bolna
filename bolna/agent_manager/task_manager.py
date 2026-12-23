@@ -10188,11 +10188,7 @@ class TaskManager(BaseManager):
                         and self._is_conversation_task()
                         and not self.turn_based_conversation
                     ):
-                        try:
-                            self.synthesizer_task = asyncio.create_task(self.__listen_synthesizer())
-                        except asyncio.CancelledError as e:
-                            logger.error(f"Synth task got cancelled {e}")
-                            traceback.print_exc()
+                        self.synthesizer_task = asyncio.create_task(self.__listen_synthesizer())
 
                     self.output_task = asyncio.create_task(self.__process_output_loop())
                     if streams_pipeline(self.turn_based_conversation, self.enforce_streaming):
