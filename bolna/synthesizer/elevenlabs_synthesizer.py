@@ -902,6 +902,7 @@ class ElevenlabsV3Synthesizer(ElevenlabsBase):
 
         except asyncio.CancelledError:
             logger.info("Sender task was cancelled.")
+            raise
         except Exception as e:
             logger.error(f"Unexpected error in sender: {e}")
 
