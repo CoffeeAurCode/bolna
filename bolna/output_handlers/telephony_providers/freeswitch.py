@@ -151,7 +151,7 @@ class FreeSwitchOutputHandler(DefaultOutputHandler):
             if self.input_handler and self.input_handler.is_audio_being_played_to_user():
                 self.input_handler.update_is_audio_being_played(False, AudioPlaybackReason.FREESWITCH_PLAYOUT_TIMER)
         except asyncio.CancelledError:
-            pass  # interrupted → playout aborted
+            raise  # interrupted → playout aborted
 
     async def handle(self, packet):
         if self._closed:
