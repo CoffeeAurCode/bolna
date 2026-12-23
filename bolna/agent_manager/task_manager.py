@@ -7360,7 +7360,7 @@ class TaskManager(BaseManager):
                 except asyncio.TimeoutError:
                     pass
         except asyncio.CancelledError:
-            pass
+            raise
         except Exception as e:
             logger.error(f"LanguageSwitcher: idle watcher error: {e}\n{traceback.format_exc()}")
 
