@@ -191,6 +191,7 @@ class SynthesizerPool:
                 await asyncio.sleep(0.01)
         except asyncio.CancelledError:
             logger.info(f"SynthesizerPool: _run_generate cancelled for '{label}'")
+            raise
         except Exception as e:
             logger.error(f"SynthesizerPool: error in _run_generate for '{label}': {e}", exc_info=True)
             if self.synthesizers.get(label) is not synth:
