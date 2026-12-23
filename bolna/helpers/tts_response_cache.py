@@ -7,6 +7,8 @@ import struct
 import time
 from dataclasses import dataclass, field
 
+import aiofiles
+
 from bolna.constants import PREPROCESS_DIR
 from bolna.helpers.logger_config import configure_logger
 from bolna.helpers.tts_clips import plausible_length, recall_clip, remember_clip
@@ -183,5 +185,5 @@ class TtsResponseCache:
         path = os.path.join(PREPROCESS_DIR, object_key)
         if not os.path.isfile(path):
             return None
-        with open(path, "rb") as f:
-            return f.read()
+        async with aiofiles.open(path, "rb") as f:
+            return await f.read()
