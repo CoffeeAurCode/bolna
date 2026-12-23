@@ -391,9 +391,9 @@ async def get_raw_audio_bytes(
         else:
             file_name = filename
         if os.path.isfile(file_name):
-            with open(file_name, "rb") as file:
+            async with aiofiles.open(file_name, "rb") as file:
                 # Read the entire file content into a variable
-                audio_data = file.read()
+                audio_data = await file.read()
         else:
             audio_data = None
     else:
