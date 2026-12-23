@@ -10295,6 +10295,7 @@ class TaskManager(BaseManager):
         except asyncio.CancelledError as e:
             traceback.print_exc()
             logger.info(f"Websocket got cancelled {self.task_id}")
+            raise
 
         except Exception as e:
             # Cancel all tasks on error
