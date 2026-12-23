@@ -252,6 +252,7 @@ class MayaSynthesizer(StreamSynthesizer):
 
         except asyncio.CancelledError:
             logger.info("Maya sender task was cancelled.")
+            raise
         except Exception as e:
             logger.error(f"Unexpected error in Maya sender: {e}")
 
