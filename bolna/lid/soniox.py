@@ -145,7 +145,7 @@ class SonioxLID(LIDBackend):
                     break
                 await self._ws.send(chunk)
         except asyncio.CancelledError:
-            pass
+            raise
         except Exception as e:
             logger.error(f"SonioxLID sender error: {e}")
             self._schedule_reconnect("sender error")
