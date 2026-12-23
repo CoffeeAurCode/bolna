@@ -11,8 +11,6 @@ def _build_ssl_context() -> ssl.SSLContext:
     """System trust store plus certifi's roots, so a stale OS bundle cannot reject a current public CA."""
     context = ssl.create_default_context()
     context.load_verify_locations(cafile=certifi.where())
-    context.check_hostname = False
-    context.verify_mode = ssl.CERT_NONE
     return context
 
 
