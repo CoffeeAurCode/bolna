@@ -364,9 +364,9 @@ async def store_file(
                     data = file_data
                     f.write(data)
             else:
-                with open(f"{dir_name}/{file_key}", "wb") as f:
+                async with aiofiles.open(f"{dir_name}/{file_key}", "wb") as f:
                     data = file_data
-                    f.write(data)
+                    await f.write(data)
             return True
         except Exception as e:
             logger.error(f"Could not save local file {e}")
