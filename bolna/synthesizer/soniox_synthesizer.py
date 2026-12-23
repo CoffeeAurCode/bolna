@@ -294,6 +294,7 @@ class SonioxSynthesizer(StreamSynthesizer):
 
         except asyncio.CancelledError:
             logger.info("Soniox TTS sender task was cancelled.")
+            raise
         except Exception as e:
             logger.error(f"Unexpected error in Soniox TTS sender: {e}")
 
