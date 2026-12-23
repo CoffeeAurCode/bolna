@@ -9672,8 +9672,6 @@ class TaskManager(BaseManager):
             done, _ = await asyncio.wait(loops, return_when=asyncio.FIRST_COMPLETED)
             for task in done:
                 task.result()
-        except asyncio.CancelledError:
-            pass
         finally:
             self.conversation_ended = True
             for task in loops:
